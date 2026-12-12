@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Drive - Google Drive</title>
+  <link rel="icon" href="https://gstatic.com">
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-color: #0b0d13;
+      color: #e2e8f0;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .card {
+      text-align: center;
+      padding: 32px 40px;
+      background: #131722;
+      border: 1px solid #1e293b;
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+    h2 {
+      margin: 0 0 8px 0;
+      font-size: 22px;
+    }
+    p {
+      margin: 0 0 24px 0;
+      font-size: 14px;
+      color: #94a3b8;
+    }
+    button {
+      padding: 12px 28px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #ffffff;
+      background: #32ae62;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.2s;
+    }
+    button:hover {
+      background: #289452;
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Void Portal</h2>
+    <p>Opens inside a cloaked about:blank session</p>
+    <button onclick="launch()">Launch OS</button>
+  </div>
+
+  <script>
+    function launch() {
+      const targetUrl = "https://web-v2-9go.pages.dev/";
+      const win = window.open("about:blank", "_blank");
+      
+      if (!win) {
+        alert("Pop-up blocked! Click the pop-up icon in your Chromebook address bar and select 'Always allow'.");
+        return;
+      }
+
+      win.document.title = "My Drive - Google Drive";
+      const link = win.document.createElement("link");
+      link.rel = "icon";
+      link.href = "https://gstatic.com";
+      win.document.head.appendChild(link);
+
+      const iframe = win.document.createElement("iframe");
+      iframe.src = targetUrl;
+      iframe.style.cssText = "position:fixed; inset:0; width:100vw; height:100vh; border:none; margin:0; padding:0;";
+      win.document.body.style.margin = "0";
+      win.document.body.appendChild(iframe);
+
+      window.location.replace("https://google.com");
+    }
+  </script>
+</body>
+</html>
